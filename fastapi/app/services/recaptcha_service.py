@@ -1,4 +1,4 @@
-"""Verificación opcional de reCAPTCHA v2."""
+"""Verificación de reCAPTCHA v2 (fail-closed en producción)."""
 
 from __future__ import annotations
 
@@ -17,9 +17,17 @@ VERIFY_URL = "https://www.google.com/recaptcha/api/siteverify"
 async def verificar_recaptcha(token: str | None) -> None:
     settings = get_settings()
     secret = settings.RECAPTCHA_SECRET_KEY.strip()
+
+    # Producción: sin secret → rechazar (no abrir el formulario al spam).
+    # Desarrollo: DEBUG=true permite omitir captcha si no hay secret.
     if not secret:
-        # Sin secret configurada: no bloquea (útil en pruebas locales)
-        return
+        if settings.DEBUG:
+            logger.warning("RECAPTCHA_SECRET_KEY vacío: captcha omitido (DEBUG).")
+            return
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Verificación anti-bot no configurada en el servidor.",
+        )
 
     if not token or not str(token).strip():
         raise HTTPException(

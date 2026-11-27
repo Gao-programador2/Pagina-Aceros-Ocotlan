@@ -8,6 +8,7 @@ const ServicesPage = lazy(() => import('../pages/Services/ServicesPage.jsx'));
 const BranchesPage = lazy(() => import('../pages/Branches/BranchesPage.jsx'));
 const HistoryPage = lazy(() => import('../pages/History/HistoryPage.jsx'));
 const BlogPage = lazy(() => import('../pages/Blog/BlogPage.jsx'));
+const BlogPostPage = lazy(() => import('../pages/Blog/BlogPostPage.jsx'));
 const TransparenciaPage = lazy(() => import('../pages/Transparencia/TransparenciaPage.jsx'));
 const IrregularidadesPage = lazy(
   () => import('../pages/Transparencia/IrregularidadesPage.jsx'),
@@ -153,6 +154,7 @@ function AppRoutes() {
             <Route path="/sucursales" element={<BranchesPage />} />
             <Route path="/historia" element={<HistoryPage />} />
             <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slugOrId" element={<BlogPostPage />} />
             <Route path="/transparencia-ao" element={<TransparenciaPage />} />
             <Route path="/transparencia-ao/" element={<TransparenciaPage />} />
             <Route

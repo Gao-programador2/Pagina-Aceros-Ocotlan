@@ -52,6 +52,25 @@ export default defineConfig({
       clientPort: 5173,
     },
     proxy: {
+      // Blog + bolsa → nginx :80 del 190 → API NSSM :8005 (LAN no abre 8005).
+      // No usar :3001 (Grúas) ni :8005 directo desde 192.168.200.x.
+      '/api/posts': {
+        target: 'http://192.168.0.190',
+        changeOrigin: true,
+      },
+      '/api/uploads': {
+        target: 'http://192.168.0.190',
+        changeOrigin: true,
+      },
+      '/api/bolsa': {
+        target: 'http://192.168.0.190',
+        changeOrigin: true,
+      },
+      '/uploads': {
+        target: 'http://192.168.0.190',
+        changeOrigin: true,
+      },
+      // Correos / transparencia (FastAPI local)
       '/api': {
         target: 'http://127.0.0.1:8000',
         changeOrigin: true,

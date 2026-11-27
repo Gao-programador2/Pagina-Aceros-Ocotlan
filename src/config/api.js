@@ -7,15 +7,49 @@
 export const API_BASE = String(import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
 
 /**
- * Resuelve rutas relativas del servidor (ej. /uploads/foto.jpg).
+ * Resuelve rutas de imagen del blog.
+ * Solo permite /uploads/... (mismo origen) o blob: de previews locales.
+ * Bloquea http(s) externos, data: y javascript: para evitar contenido no controlado.
  * @param {string} [path]
  */
 export function assetUrl(path) {
   if (!path) return '';
-  if (/^https?:\/\//i.test(path) || path.startsWith('blob:') || path.startsWith('data:')) {
-    return path;
+  const valor = String(path).trim();
+  if (!valor) return '';
+
+  if (valor.startsWith('blob:')) return valor;
+
+  // Rutas relativas del API de imágenes
+  if (valor.startsWith('/uploads/')) {
+    return `${API_BASE}${valor}`;
   }
-  return `${API_BASE}${path.startsWith('/') ? path : `/${path}`}`;
+
+  // URL absoluta solo si apunta a /uploads/ en nuestro origen (o API_BASE)
+  try {
+    if (/^https?:\/\//i.test(valor)) {
+      const u = new URL(valor);
+      if (u.pathname.startsWith('/uploads/')) {
+        if (!API_BASE) return `${u.pathname}${u.search}`;
+        const origen =
+          typeof window !== 'undefined' && window.location?.origin
+            ? window.location.origin
+            : 'http://localhost';
+        const base = new URL(API_BASE, origen);
+        if (u.origin === base.origin) return valor;
+      }
+      return '';
+    }
+  } catch {
+    return '';
+  }
+
+  // Relativa sin slash inicial → asumir uploads
+  if (!valor.includes('://') && !valor.startsWith('data:')) {
+    const limpia = valor.startsWith('/') ? valor : `/${valor}`;
+    if (limpia.startsWith('/uploads/')) return `${API_BASE}${limpia}`;
+  }
+
+  return '';
 }
 
 /**
@@ -56,23 +90,16 @@ export async function apiFetch(path, options = {}) {
 
   if (!respuesta.ok) {
     const detalle =
-      (data && (data.detail || data.error || data.mensaje || data.message)) ||
+      (data && (data.error || data.mensaje || data.message)) ||
       `Error ${respuesta.status}`;
     const texto = Array.isArray(detalle)
       ? detalle.map((d) => d.msg || JSON.stringify(d)).join(', ')
       : String(detalle);
-    const partes = [texto];
-    if (data?.code) partes.push(`[${data.code}]`);
-    if (data?.causa) partes.push(data.causa);
-    if (data?.detalle) partes.push(data.detalle);
-    if (data?.target?.host) {
-      partes.push(`host=${data.target.host}:${data.target.port || '27017'}`);
-    }
-    const mensaje = partes.filter(Boolean).join(' — ');
+    // No filtrar host/creds/causas internas al mensaje visible.
     if (path.includes('/api/bolsa')) {
-      console.error('[BolsaTrabajo API]', data || mensaje);
+      console.error('[BolsaTrabajo API]', data?.code || respuesta.status, texto);
     }
-    const err = new Error(mensaje);
+    const err = new Error(texto);
     err.payload = data;
     throw err;
   }

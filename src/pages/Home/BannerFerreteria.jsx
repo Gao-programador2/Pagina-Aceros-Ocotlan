@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
-import { Phone, CircleArrowRight } from 'lucide-react';
+import { Phone, FileDown } from 'lucide-react';
 import imagenFerreteria from '../../assets/Ferreteria.png';
+import catalogoFerreteriaPdf from '../../assets/Ferreteria_AO_Catalogo.pdf';
 
 function BannerFerreteria() {
   return (
@@ -25,15 +25,6 @@ function BannerFerreteria() {
             Contamos con diferentes productos de acero y ferretería para darte las mejores opciones
             de construcción con la mejor calidad del mercado y al mejor precio.
           </p>
-{/** 
-          <Link
-            to="/categoria-producto/productos/"
-            className="mt-6 inline-flex w-fit items-center gap-2 rounded-xl border border-[#0d47a1] bg-white px-6 py-2.5 text-sm font-medium text-[#0d47a1] transition-colors hover:bg-blue-50"
-          >
-            Ver catálogo
-            <CircleArrowRight size={18} />
-          </Link>
-*/}
           <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="tel:3339680608"
@@ -48,6 +39,14 @@ function BannerFerreteria() {
             >
               <Phone size={16} />
               Express GDL
+            </a>
+            <a
+              href={catalogoFerreteriaPdf}
+              download="Ferreteria_AO_Catalogo.pdf"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0d47a1] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0a3a85]"
+            >
+              <FileDown size={16} />
+              Descargar catalogo de Ferretería
             </a>
           </div>
         </div>

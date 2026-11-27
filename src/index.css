@@ -90,3 +90,54 @@ body {
   cursor: pointer;
 }
 
+/* Blog: entradas se acomodan por fecha (más reciente → más antigua) */
+@keyframes blog-acomodar {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes blog-ordenar-label {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  15%,
+  70% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.blog-entrada {
+  opacity: 0;
+  animation: blog-acomodar 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--blog-delay, 0ms);
+}
+
+.blog-ordenar-aviso {
+  animation: blog-ordenar-label 2.2s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-entrada {
+    opacity: 1;
+    animation: none;
+  }
+
+  .blog-ordenar-aviso {
+    animation: none;
+    opacity: 0;
+  }
+}
+

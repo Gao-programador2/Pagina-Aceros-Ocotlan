@@ -141,15 +141,13 @@ function Footer() {
             <ul className="mt-3 space-y-2 break-words">
               <li>
                 <a
-                  href="tel:3339680608"
-                  className="inline-flex items-center gap-2 underline underline-offset-2 hover:text-white/80"
+                  href="tel:(33) 3884-1300"
+                  className="inline-flex items-center gap-2 hover:text-white/80"
                 >
                   <Phone size={14} />
-                  33 3968 0608
+                  (33) 3884-1300
                 </a>
               </li>
-              <li>(33) 3884-1300</li>
-              <li>FAX. (01) (33) 3811-1771</li>
               <li>
                 <a
                   href="mailto:ventas@acerosocotlan.mx"

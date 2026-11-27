@@ -11,6 +11,7 @@ os.environ["CORREOS_IRREGULARIDADES"] = "programador2@corporativolaguna.mx"
 os.environ["CORREOS_FRAUDES"] = "programador2@corporativolaguna.mx"
 os.environ["CORREOS_CONTACTO"] = "programador2@corporativolaguna.mx"
 os.environ["RECAPTCHA_SECRET_KEY"] = ""
+os.environ["DEBUG"] = "true"  # permite omitir captcha sin secret (solo pruebas)
 os.environ["CLAMAV_ENABLED"] = "false"
 
 ROOT = Path(__file__).resolve().parent.parent

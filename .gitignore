@@ -5,6 +5,10 @@ dist-ssr
 .env
 .env.*.local
 .env.docker
+server/.env
+server/node_modules
+server/uploads/*
+!server/uploads/.gitkeep
 
 # FastAPI
 fastapi/.venv

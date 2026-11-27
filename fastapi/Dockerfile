@@ -1,4 +1,5 @@
-FROM python:3.11-slim-bookworm
+# 3.11.18 = último patch de seguridad de la serie 3.11 (oct 2026).
+FROM python:3.11.18-slim-bookworm
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
