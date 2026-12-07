@@ -1,0 +1,28 @@
+{
+  "name": "aceros-ocotlan-editor",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Panel interno para redactar y publicar el blog de Aceros Ocotlán",
+  "packageManager": "pnpm@10.12.1",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "pnpm --dir server dev"
+  },
+  "dependencies": {
+    "@heroui/react": "^3.2.7",
+    "@heroui/styles": "^3.2.7",
+    "lucide-react": "^1.25.0",
+    "motion": "^14.9.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.1.5"
+  }
+}

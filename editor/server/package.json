@@ -1,0 +1,23 @@
+{
+  "name": "aceros-ocotlan-editor-api",
+  "version": "1.0.0",
+  "description": "API interna del blog Aceros Ocotlán (MongoDB) — lectura pública, escritura restringida por IP",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js"
+  },
+  "license": "ISC",
+  "packageManager": "pnpm@10.12.1",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.9.1",
+    "multer": "^2.2.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

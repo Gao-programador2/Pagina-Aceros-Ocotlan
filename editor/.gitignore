@@ -1,0 +1,22 @@
+node_modules
+dist
+dist-ssr
+*.local
+
+# Entorno (nunca subir credenciales ni IPs)
+.env
+server/.env
+
+# Logs
+npm-debug.log*
+pnpm-debug.log*
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# Imágenes subidas por el editor (contenido, no código)
+server/uploads/*
+!server/uploads/.gitkeep
