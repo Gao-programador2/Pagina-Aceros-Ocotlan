@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+@import '@heroui/styles';
+
+:root,
+[data-theme='light'] {
+  /* Marca Aceros Ocotlán (#1a4789) */
+  --accent: oklch(0.405 0.112 255.5);
+  --accent-foreground: oklch(0.99 0 0);
+  --accent-soft: oklch(0.405 0.112 255.5 / 0.12);
+  --accent-soft-foreground: oklch(0.35 0.1 255.5);
+  --accent-soft-hover: oklch(0.405 0.112 255.5 / 0.18);
+
+  --background: oklch(0.96 0.005 255);
+  --foreground: oklch(0.28 0.02 255);
+  --surface: oklch(1 0 0);
+  --surface-secondary: oklch(0.94 0.008 255);
+  --surface-tertiary: oklch(0.91 0.01 255);
+
+  --radius: 0.75rem;
+  --field-radius: 0.65rem;
+}
+
+@theme {
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  max-width: 100%;
+  font-family: var(--font-sans);
+}
+
+#root {
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
